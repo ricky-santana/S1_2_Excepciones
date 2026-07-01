@@ -71,7 +71,7 @@ public class ConsoleReader {
     }
 
     // Excepciones personalizadas
-    public static char readChar(String message) throws CharException {
+    public static char readChar(String message) {
         char data = ' ';
         boolean valid = false;
         System.out.println(message);
@@ -111,8 +111,6 @@ public class ConsoleReader {
 
 
     }
-
-
     public static boolean readYesNo(String message){
         boolean output = false;
         System.out.println(message);
