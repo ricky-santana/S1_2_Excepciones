@@ -23,7 +23,51 @@ public class ConsoleReader {
         }
         return data;
     };
-    public static int readInt(String message);
-    public static float readFloat(String message);
-    public static double readDouble(String message);
+
+
+    public static int readInt(String message){
+        int data = 0;
+        boolean valid = false;
+        System.out.println(message);
+
+        while(!valid) {
+            try {
+                data = scanner.nextInt();
+                valid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Error de formato");
+            }
+        }
+        return data;
+    }
+    public static float readFloat(String message){
+        float data = 0f;
+        boolean valid = false;
+        System.out.println(message);
+
+        while(!valid) {
+            try {
+                data = scanner.nextFloat();
+                valid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Error de formato");
+            }
+        }
+        return data;
+    }
+    public static double readDouble(String message){
+        double data = 0d;
+        boolean valid = false;
+        System.out.println(message);
+
+        while(!valid) {
+            try {
+                data = scanner.nextDouble();
+                valid = true;
+            } catch (InputMismatchException e) {
+                System.out.println("Error de formato");
+            }
+        }
+        return data;
+    }
 }
