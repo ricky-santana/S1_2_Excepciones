@@ -111,9 +111,24 @@ public class ConsoleReader {
 
 
     }
-    // Llegeix una cadena tal com es rep, però podries validar longitud mínima o contingut si cal.
 
-    public static boolean readYesNo(String message);
-    // Si l’usuari/ària introdueix “s” (minúscula), retorna true. Si introdueix “n”, retorna false.
-    // Qualsevol altra entrada hauria de generar una excepció personalitzada.
+
+    public static boolean readYesNo(String message){
+        boolean output = false;
+        System.out.println(message);
+        String answer = scanner.nextLine();
+
+        try {
+            if (answer.equals("s")){
+                output = true;
+            } else if (answer.equals("n")) {
+                output = false;
+            } else {
+                throw new YesorNoException("Solo se puede introducir 's' o 'n' en minúsculas ");
+            }
+        } catch (YesorNoException e) {
+            System.out.println("Error de formato" + e.getMessage());
+        }
+        return output;
+    }
 }
