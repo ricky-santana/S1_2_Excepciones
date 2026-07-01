@@ -19,3 +19,7 @@ Con una excepción personalizada:
 Para no repetir código, puedes encapsular la lógica común (mostrar el mensaje, capturar excepciones, volver a intentarlo) dentro de bucles while, y utilizar excepciones personalizadas para los casos que no cubre InputMismatchException.
 
 ## 🧩 Explicaciones
+- Los 4 primeros métodos lanzan un tipo de excepción InputMismatchException que "salta" si el usuario introduce un dato que no queremos.
+- Los siguentes 3 lanzan una excepción personalizada cada uno si el usuario introduce un valor que no queremos.
+- Todos los métodos tienen su lógica "envuelta" en un while, para obligar al usuario a seguir intoruciendo datos hasta que haga lo que queremos.
+- El main contiene una llamada a todos los métodos para probarlos
