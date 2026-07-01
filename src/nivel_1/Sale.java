@@ -11,7 +11,7 @@ public class Sale {
         this.totalPrice = totalPrice;
     }
 
-    public double calculateTotal () throws EmptySaleException {
+    public double calculateTotal () {
        double total = 0d;
         if (products.isEmpty()){
             throw new EmptySaleException("Para hacer una venta deben haber productos");
