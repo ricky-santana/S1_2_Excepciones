@@ -1,4 +1,4 @@
-# S1_02
+# S1_02_Nivel_1
 **Excepciones**
 ## 📌 Enunciado
 clase sale debe tener un calculateTotal()que:
