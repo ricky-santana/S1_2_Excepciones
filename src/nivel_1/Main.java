@@ -8,6 +8,11 @@ public class Main {
         // Prueba out of bonds
         ArrayList<Product> products = new ArrayList<>();
 
-        products.get(2);
+        try {
+            products.get(2);
+        } catch (IndexOutOfBoundsException ioob) {
+            System.out.println("Esa posición no existe en la lista, error:" + ioob.getMessage());
+        }
+
     }
 }
