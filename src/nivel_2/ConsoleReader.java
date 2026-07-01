@@ -87,9 +87,8 @@ public class ConsoleReader {
 
         while(!valid) {
             input = scanner.nextLine();
-            scanner.nextLine();
             try {
-                if (input.length() > 1) {
+                if (input.length() != 1) {
                     throw new CharException("Has introducido más de un carácter");
                 } else {
                     data = input.charAt(0);
@@ -151,4 +150,3 @@ public class ConsoleReader {
     }
 }
 
-// Revisión por David
