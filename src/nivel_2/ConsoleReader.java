@@ -70,7 +70,7 @@ public class ConsoleReader {
         return data;
     }
 
-    // Excepción personalizada
+    // Excepciones personalizadas
     public static char readChar(String message) throws CharException {
         char data = ' ';
         boolean valid = false;
@@ -82,6 +82,7 @@ public class ConsoleReader {
                 if (input.length() > 1) {
                     throw new CharException("Has introducido más de un carácter");
                 } else {
+                    data = input.charAt(0);
                     valid = true;
                 }
             } catch (CharException e) {
@@ -90,9 +91,26 @@ public class ConsoleReader {
         }
         return data;
     }
-    // Només accepta un únic caràcter. Si se n’introdueix més d’un, llença una excepció personalitzada.
+    public static String readString(String message){
+        String data = "";
+        boolean valid = false;
+        System.out.println(message);
+        while(!valid) {
+            try {
+                if (data.length() > 100) {
+                    throw new MaxSizeException ("Longitud máxima excedida");
+                } else {
+                    valid = true;
+                }
+            } catch (MaxSizeException e) {
+                System.out.println("Error de formato:" + e.getMessage());
+            }
+        }
+        return data;
 
-    public static String readString(String message);
+
+
+    }
     // Llegeix una cadena tal com es rep, però podries validar longitud mínima o contingut si cal.
 
     public static boolean readYesNo(String message);
