@@ -3,7 +3,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class ConsoleReader {
-    private static Scanner scanner;
+    private static Scanner scanner = new Scanner (System.in);
 
     public ConsoleReader() {
     }
@@ -18,8 +18,10 @@ public class ConsoleReader {
             try {
                 data = scanner.nextByte();
                 valid = true;
+                scanner.nextLine();
             } catch (InputMismatchException e) {
                 System.out.println("Error de formato");
+                scanner.nextLine();
             }
         }
         return data;
@@ -33,8 +35,10 @@ public class ConsoleReader {
             try {
                 data = scanner.nextInt();
                 valid = true;
+                scanner.nextLine();
             } catch (InputMismatchException e) {
                 System.out.println("Error de formato");
+                scanner.nextLine();
             }
         }
         return data;
@@ -48,8 +52,10 @@ public class ConsoleReader {
             try {
                 data = scanner.nextFloat();
                 valid = true;
+                scanner.nextLine();
             } catch (InputMismatchException e) {
                 System.out.println("Error de formato");
+                scanner.nextLine();
             }
         }
         return data;
@@ -63,8 +69,10 @@ public class ConsoleReader {
             try {
                 data = scanner.nextDouble();
                 valid = true;
+                scanner.nextLine();
             } catch (InputMismatchException e) {
                 System.out.println("Error de formato");
+                scanner.nextLine();
             }
         }
         return data;
@@ -75,9 +83,11 @@ public class ConsoleReader {
         char data = ' ';
         boolean valid = false;
         System.out.println(message);
-        String input = scanner.nextLine();
+        String input;
 
         while(!valid) {
+            input = scanner.nextLine();
+            scanner.nextLine();
             try {
                 if (input.length() > 1) {
                     throw new CharException("Has introducido más de un carácter");
@@ -95,7 +105,9 @@ public class ConsoleReader {
         String data = "";
         boolean valid = false;
         System.out.println(message);
+
         while(!valid) {
+            data = scanner.nextLine();
             try {
                 if (data.length() > 100) {
                     throw new MaxSizeException ("Longitud máxima excedida");
@@ -113,20 +125,30 @@ public class ConsoleReader {
     }
     public static boolean readYesNo(String message){
         boolean output = false;
+        boolean valid = false;
         System.out.println(message);
-        String answer = scanner.nextLine();
+        String answer;
 
-        try {
-            if (answer.equals("s")){
-                output = true;
-            } else if (answer.equals("n")) {
-                output = false;
-            } else {
-                throw new YesorNoException("Solo se puede introducir 's' o 'n' en minúsculas ");
+        while (!valid) {
+            answer = scanner.nextLine();
+            try {
+                if (!answer.equals("s") && !answer.equals("n")) {
+                    throw new YesorNoException("Solo se puede introducir 's' o 'n' en minúsculas ");
+                }
+                if (answer.equals("s")) {
+                    output = true;
+                    valid = true;
+                }
+                if (answer.equals("n")) {
+                    output = false;
+                    valid = true;
+                }
+            } catch (YesorNoException e) {
+                System.out.println("Error de formato" + e.getMessage());
             }
-        } catch (YesorNoException e) {
-            System.out.println("Error de formato" + e.getMessage());
         }
         return output;
     }
 }
+
+// Revisión por David

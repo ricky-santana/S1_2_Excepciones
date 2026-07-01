@@ -12,7 +12,7 @@ public class Sale {
     }
 
     public double calculateTotal () {
-       double total = 0d;
+       double total = 0;
         if (products.isEmpty()){
             throw new EmptySaleException("Para hacer una venta deben haber productos");
         } else {

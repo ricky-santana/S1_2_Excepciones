@@ -19,5 +19,5 @@ Por último, cambia la clase EmptySaleException para que extienda de una excepci
 - Existen 2 tipos de excepciones las que "saltan" en tiempo de compilación (y detecta el IDE por lo general) y las que "saltan" en tiempo de ejecución (no detecta el IDE).
 - Las checked/ Exception -> tiempo de compilación
 - No checked/ Runtime -> tiempo de ejecución
-- Que la excepcion personalizada herede de Exception significa que debe ser controlada antes de compilar, si un método "throws" java obligará a hacer un catch al propagar el error. 
+- Que la excepción personalizada herede de Exception significa que debe ser controlada antes de compilar, si un método "throws" java obligará a hacer un catch al propagar el error. 
 - Al cambiarla a Runtime ya no es obligatorio que sea controlada. Es decir el método puede hacer el throw sin necesidad de avisar en el método que "puede ser que lance una excepción" con throws para que a le vez te obligue a hacer un catch al propagar el error.
