@@ -6,21 +6,23 @@ public class Sale {
     private ArrayList<Product> products;
     private double totalPrice;
 
-    public Sale(ArrayList<Product> products, double totalPrice) {
+    public Sale(ArrayList<Product> products) {
         this.products = products;
-        this.totalPrice = totalPrice;
+        this.totalPrice = this.calculateTotal();
     }
 
     public double calculateTotal () {
-       double total = 0;
+       double price = 0;
         if (products.isEmpty()){
             throw new EmptySaleException("Para hacer una venta deben haber productos");
-        } else {
-            for (Product p : products){
-              total += p.getPrice();
-            }
         }
-        return total;
+        for (Product p : products){
+          price += p.getPrice();
+        }
+        return price;
     }
 
+    public double getTotalPrice() {
+        return totalPrice;
+    }
 }
