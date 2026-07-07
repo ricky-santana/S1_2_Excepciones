@@ -3,10 +3,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class ConsoleReader {
-    private static Scanner scanner = new Scanner (System.in);
-
-    public ConsoleReader() {
-    }
+    private static final Scanner scanner = new Scanner (System.in);
 
     // InputMismatchException
     public static byte readByte(String message){
