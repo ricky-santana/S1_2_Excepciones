@@ -12,9 +12,9 @@ public class ConsoleReader {
     public static byte readByte(String message){
         byte data = 0;
         boolean valid = false;
-        System.out.println(message);
 
         while (!valid) {
+            System.out.println(message);
             try {
                 data = scanner.nextByte();
                 valid = true;
@@ -29,9 +29,9 @@ public class ConsoleReader {
     public static int readInt(String message){
         int data = 0;
         boolean valid = false;
-        System.out.println(message);
 
         while(!valid) {
+            System.out.println(message);
             try {
                 data = scanner.nextInt();
                 valid = true;
@@ -46,9 +46,9 @@ public class ConsoleReader {
     public static float readFloat(String message){
         float data = 0f;
         boolean valid = false;
-        System.out.println(message);
 
         while(!valid) {
+            System.out.println(message);
             try {
                 data = scanner.nextFloat();
                 valid = true;
@@ -63,9 +63,9 @@ public class ConsoleReader {
     public static double readDouble(String message){
         double data = 0d;
         boolean valid = false;
-        System.out.println(message);
 
         while(!valid) {
+            System.out.println(message);
             try {
                 data = scanner.nextDouble();
                 valid = true;
@@ -82,10 +82,10 @@ public class ConsoleReader {
     public static char readChar(String message) {
         char data = ' ';
         boolean valid = false;
-        System.out.println(message);
         String input;
 
         while(!valid) {
+            System.out.println(message);
             input = scanner.nextLine();
             try {
                 if (input.length() != 1) {
@@ -103,9 +103,9 @@ public class ConsoleReader {
     public static String readString(String message){
         String data = "";
         boolean valid = false;
-        System.out.println(message);
 
         while(!valid) {
+            System.out.println(message);
             data = scanner.nextLine();
             try {
                 if (data.length() > 100) {
@@ -125,10 +125,10 @@ public class ConsoleReader {
     public static boolean readYesNo(String message){
         boolean output = false;
         boolean valid = false;
-        System.out.println(message);
         String answer;
 
         while (!valid) {
+            System.out.println(message);
             answer = scanner.nextLine();
             try {
                 if (!answer.equals("s") && !answer.equals("n")) {
