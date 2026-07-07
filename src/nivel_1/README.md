@@ -16,7 +16,7 @@ Por último, cambia la clase EmptySaleException para que extienda de una excepci
 ¿Sabes lo que esto significa? ¿Qué diferencia existe entre una excepción verificada (checked) y una no verificada (unchecked) como RuntimeException?
 
 ## 🧩 Explicaciones
-- Existen 2 tipos de excepciones las que "saltan" en tiempo de compilación (y detecta el IDE por lo general) y las que "saltan" en tiempo de ejecución (no detecta el IDE).
+- Existen 2 tipos de excepciones unas que son detectadas en tiempo de compilación y que el propio IDE te obliga a controlar. Y las que surgen en tiempo de ejecución, que no son detectadas en tiempo de compilación y que de no controlarse, rompen el programa.
 - Las checked/ Exception -> tiempo de compilación
 - No checked/ Runtime -> tiempo de ejecución
 - Que la excepción personalizada herede de Exception significa que debe ser controlada antes de compilar, si un método "throws" java obligará a hacer un catch al propagar el error. 
